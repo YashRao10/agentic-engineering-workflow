@@ -1073,6 +1073,7 @@ static void test_tc9_mute_deasserts_tone_within_500ms(void)
       <li>Audit gate, content fingerprint, stale-record check, and guarded publish with read-back.</li>
       <li>A publishing step that only runs after a clean audit: a document agent renders the design description and test report straight from the audited record (no model, so the documents cannot drift from it), and an importer writes and reads back.</li>
       <li>A test-strength check that can be switched from a warning to a hard stop, so a weak test set blocks the audit.</li>
+      <li>When a planted defect slips past the tests, the feedback to the test author now names the exact line, the broken version of it and the function around it, so the next draft can aim at it.</li>
       <li>Each development agent now sends back its own draft when links are missing or an id repeats, before a person has to look at it.</li>
       <li>A regression suite that runs without calling a model.</li>
       <li>Local-model safeguards: a readiness check that stops a run at once instead of quietly degrading, smaller jobs per call, per-agent model choice under the same restricted-work rules, a repair step that shows a model its own rejected code, a fixed memory window so long prompts are not silently cut, and a watchdog that only stops a run that has gone quiet.</li>
@@ -1081,7 +1082,7 @@ static void test_tc9_mute_deasserts_tone_within_500ms(void)
     <div class="card"><h3 class="rh w">Proven so far</h3><ul>
       <li>Full runs on invented sample briefs, with a cloud model.</li>
       <li>Generated code builds and its tests pass.</li>
-      <li>The audit catches deliberately broken records.</li><li>A full end to end run on a second operating system (Windows, through WSL): audit ready, 8 of 8 requirements traced, 24 of 24 planted defects caught, publish gate held for a person.</li>
+      <li>The audit catches deliberately broken records.</li><li>A fresh cloud run, start to finish, with the new feedback: the first pass caught 16 of 24 planted defects, one rework round brought it to 24 of 24, and the audit came back ready with all 9 requirements traced.</li><li>A full end to end run on a second operating system (Windows, through WSL): audit ready, 8 of 8 requirements traced, 24 of 24 planted defects caught, publish gate held for a person.</li>
     </ul><p style="color:var(--dim);font-size:13px;margin-top:10px">Passing the audit means complete and traceable, not that the requirements are right. That judgment stays with the person at the gate.</p></div>
     <div class="card"><h3 class="rh n">Next</h3><ul>
       <li>A full run on a local model for restricted work, using the new safeguards (built and tested with stand-in models, not yet proven on a real local run).</li>
