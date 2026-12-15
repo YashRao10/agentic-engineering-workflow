@@ -126,6 +126,7 @@ svg{display:block;width:100%;height:auto}
 .wallt{font:600 10.5px var(--mono);fill:var(--rd);letter-spacing:.1em}
 .rec path,.rec ellipse{fill:var(--panel);stroke:var(--cy);stroke-width:2}
 .rec text{font:700 13px var(--sans);fill:var(--cy);pointer-events:none}
+.lv{font:600 9px var(--mono);fill:var(--gr);letter-spacing:.08em}
 .rec text.s{font:10px var(--mono);fill:var(--mut);font-weight:400}
 .mcprect{fill:rgba(255,180,84,.05);stroke:var(--am);stroke-width:1.4;stroke-dasharray:6 5;transition:.3s}
 .mcpband{cursor:pointer}.mcpband:hover .mcprect,.mcpband.sel .mcprect{stroke:var(--cy)}
@@ -476,7 +477,8 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
   <p class="rv tagline">A team of agents, with a person at every gate.</p>
   <p class="rv">A design for writing safety-critical software documents and code with AI agents, where a person approves each step and an independent team checks the work.</p>
   <div class="stats rv">
-    <div class="stat"><b data-n="7">0</b><span>development agents</span></div>
+    <div class="stat"><b data-n="5">0</b><span>development agents</span></div>
+    <div class="stat"><b data-n="2">0</b><span>verification agents, testing the HLRs and LLRs separately</span></div>
     <div class="stat"><b data-n="3">0</b><span>independent compliance agents</span></div>
     <div class="stat"><b data-n="1">0</b><span>record that crosses the firewall</span></div>
     <div class="stat"><b data-n="5">0</b><span>guards before anything is published</span></div>
@@ -492,7 +494,7 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
 <section id="sproof" data-nav="Real run">
   <div class="tag">Real run</div>
   <h2 class="rv">It already runs <em>end to end.</em> Here is the receipt.</h2>
-  <p class="lede rv">This is the results card the workflow printed at the end of one real run on a Windows machine, from a sample brief. A brief went in, ten agents did their jobs, and the run stopped at the publish gate to wait for a person. None of these numbers are illustrative.</p>
+  <p class="lede rv">This is the results card the workflow printed at the end of one real run on a Windows machine, from a sample brief. A brief went in, ten agents did their jobs, and the run stopped at the publish gate to wait for a person. None of these numbers are illustrative. This run used the earlier two-team design; the three-team version below has not had a full run yet.</p>
   <div class="pf-grid rv">
     <div class="card pf-rcpt" role="group" aria-label="Results card from a real run">
       <div class="pf-bar"><i></i><i></i><i></i><span>final_summary.txt</span></div>
@@ -528,8 +530,8 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
       <h3>The human team</h3>
       <div class="role h"><div class="dot">☰</div><div>Requirements engineer<small>writes what the system must do</small></div></div>
       <div class="role h"><div class="dot">◇</div><div>Design engineer<small>decides how it will be built</small></div></div>
-      <div class="role h"><div class="dot">{ }</div><div>Software engineer<small>writes the code and unit tests</small></div></div>
-      <div class="role h"><div class="dot">☑</div><div>Verification engineer<small>writes and runs the test procedures</small></div></div>
+      <div class="role h"><div class="dot">{ }</div><div>Software engineer<small>writes the code</small></div></div>
+      <div class="role h"><div class="dot">☑</div><div>Verification engineer<small>tests the high-level and low-level requirements, separately</small></div></div>
       <div class="role h"><div class="dot">★</div><div>QA<small>audits, and reports outside the project</small></div></div>
     </div>
     <div class="mid"><span>→</span><span>→</span><span>→</span><span>→</span><span>→</span></div>
@@ -537,9 +539,9 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
       <h3>The agent team</h3>
       <div class="role a"><div class="dot">☰</div><div>REQ agent<small>one requirement per behavior in the brief</small></div></div>
       <div class="role a"><div class="dot">◇</div><div>Design agent<small>low-level requirements and module notes</small></div></div>
-      <div class="role a"><div class="dot">{ }</div><div>Coding + unit test agent<small>source that builds, with tests</small></div></div>
-      <div class="role a"><div class="dot">☑</div><div>Test procedure + test code agents<small>cases, then runnable test code</small></div></div>
-      <div class="role a"><div class="dot">★</div><div>Checker, Verification, QA agents<small>a separate team that only reads the record</small></div></div>
+      <div class="role a"><div class="dot">{ }</div><div>Code agent<small>source that builds</small></div></div>
+      <div class="role a"><div class="dot">☑</div><div>Verification team: test procedure + test code agents<small>separate tests for HLRs and LLRs</small></div></div>
+      <div class="role a"><div class="dot">★</div><div>Compliance team: checker, test adequacy, QA<small>a separate team that only reads the record</small></div></div>
     </div>
   </div>
 </section>
@@ -569,7 +571,7 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
     <div class="progress"><i id="prog"></i></div>
     <p id="modeNote" style="font-size:14px;color:var(--mut);margin:0 0 12px"></p>
 
-    <svg id="orgsvg" viewBox="0 0 1100 650" role="img" aria-label="Org diagram of the development, compliance and publishing agent teams">
+    <svg id="orgsvg" viewBox="0 0 1100 650" role="img" aria-label="Org diagram of the development, verification, compliance and publishing agent teams">
       <defs>
         <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b3f6b"/></marker>
         <marker id="ahc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5ad1ff"/></marker>
@@ -580,8 +582,10 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
       <text class="orcht" x="60" y="42">ORCHESTRATOR · deterministic, no model</text>
       <text class="orchs" x="60" y="62">Gets a pointer when an agent finishes. Releases the next one.</text>
 
-      <rect class="zone" x="30" y="100" width="725" height="430" rx="18"/>
+      <rect class="zone" x="30" y="100" width="725" height="268" rx="18"/>
       <text class="zt" x="52" y="128">DEVELOPMENT TEAM</text>
+      <rect class="zone" x="30" y="380" width="725" height="158" rx="18"/>
+      <text class="zt" x="52" y="408">VERIFICATION TEAM</text>
       <rect class="zone" x="905" y="100" width="170" height="365" rx="18"/>
       <text class="zt" x="925" y="128">COMPLIANCE TEAM</text>
 
@@ -590,9 +594,10 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
         <path class="arr" id="a1" d="M180 187H215" marker-end="url(#ah)"/>
         <path class="arr" id="a2" d="M335 187H370" marker-end="url(#ah)"/>
         <path class="arr" id="a3" d="M490 187H525" marker-end="url(#ah)"/>
-        <path class="arr" id="a4" d="M585 214C585 260 500 270 500 318" marker-end="url(#ah)"/>
-        <path class="arr" id="a5" d="M615 214C615 260 670 270 670 318" marker-end="url(#ah)"/>
-        <path class="arr" id="a6" d="M670 372V440" marker-end="url(#ah)"/>
+        <path class="arr" id="a4" d="M585 214V290" marker-end="url(#ah)"/>
+        <path class="arr" id="a5" d="M548 214C548 290 260 340 260 440" marker-end="url(#ah)"/>
+        <path class="arr" id="a6" d="M340 475H455" marker-end="url(#ah)"/>
+        <path class="arr" id="a7" d="M570 344C570 390 530 400 530 440" marker-end="url(#ah)"/>
       </g>
 
       <!-- ghost paths for packets to record -->
@@ -600,16 +605,15 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
       <path class="ghost" id="g_planner" d="M275 214C275 300 400 330 790 300"/>
       <path class="ghost" id="g_req" d="M430 214C430 290 600 320 790 300"/>
       <path class="ghost" id="g_design" d="M585 214C640 240 700 270 790 296"/>
-      <path class="ghost" id="g_coding" d="M560 345C640 340 720 320 790 302"/>
-      <path class="ghost" id="g_testproc" d="M730 345C750 335 770 320 790 306"/>
-      <path class="ghost" id="g_testcode" d="M730 467C760 440 780 380 805 335"/>
+      <path class="ghost" id="g_coding" d="M645 317C700 317 740 310 790 302"/>
+      <path class="ghost" id="g_testproc" d="M260 440C330 390 620 420 790 312"/>
+      <path class="ghost" id="g_testcode" d="M615 475C710 470 770 390 805 334"/>
       <path class="ghost" id="r_checker" d="M870 285C890 250 910 215 935 190"/>
       <path class="ghost" id="r_adequacy" d="M870 300C890 300 910 300 935 300"/>
       <path class="ghost" id="r_qa" d="M870 315C890 360 910 395 935 415"/>
       <!-- visible read/write lines -->
-      <path class="arr" d="M560 345C640 340 720 320 786 302" marker-end="url(#ah)" opacity=".5"/>
-      <path class="arr" d="M730 345C750 335 770 320 786 306" marker-end="url(#ah)" opacity=".5"/>
-      <path class="arr" d="M730 467C760 440 780 380 805 334" marker-end="url(#ah)" opacity=".5"/>
+      <path class="arr" d="M645 317C700 317 740 310 786 302" marker-end="url(#ah)" opacity=".5"/>
+      <path class="arr" d="M615 475C710 470 770 390 805 334" marker-end="url(#ah)" opacity=".5"/>
       <path class="arr" d="M872 285C890 250 910 215 932 192" stroke="#1f6b45" marker-end="url(#ahg)"/>
       <path class="arr" d="M872 300H932" stroke="#1f6b45" marker-end="url(#ahg)"/>
       <path class="arr" d="M872 315C890 360 910 395 932 413" stroke="#1f6b45" marker-end="url(#ahg)"/>
@@ -633,9 +637,9 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
       <g class="node" id="n_planner" data-k="planner"><rect x="215" y="160" width="120" height="54" rx="12"/><text class="ic" x="231" y="192">✎</text><text class="nm" x="253" y="185">planner</text><text class="st" x="253" y="202">waiting</text></g>
       <g class="node" id="n_req" data-k="req"><rect x="370" y="160" width="120" height="54" rx="12"/><text class="ic" x="386" y="192">☰</text><text class="nm" x="408" y="185">req</text><text class="st" x="408" y="202">waiting</text></g>
       <g class="node" id="n_design" data-k="design"><rect x="525" y="160" width="120" height="54" rx="12"/><text class="ic" x="541" y="192">◇</text><text class="nm" x="563" y="185">design</text><text class="st" x="563" y="202">waiting</text></g>
-      <g class="node" id="n_coding" data-k="coding"><rect x="440" y="318" width="120" height="54" rx="12"/><text class="ic" x="454" y="350">{ }</text><text class="nm" x="480" y="343">coding + ut</text><text class="st" x="480" y="360">waiting</text></g>
-      <g class="node" id="n_testproc" data-k="testproc"><rect x="610" y="318" width="120" height="54" rx="12"/><text class="ic" x="624" y="350">☑</text><text class="nm" x="646" y="343">test proc.</text><text class="st" x="646" y="360">waiting</text></g>
-      <g class="node" id="n_testcode" data-k="testcode"><rect x="610" y="440" width="120" height="54" rx="12"/><text class="ic" x="624" y="472">▶</text><text class="nm" x="646" y="465">test code</text><text class="st" x="646" y="482">waiting</text></g>
+      <g class="node" id="n_coding" data-k="coding"><rect x="525" y="290" width="120" height="54" rx="12"/><text class="ic" x="539" y="322">{ }</text><text class="nm" x="563" y="315">code</text><text class="st" x="563" y="332">waiting</text></g>
+      <g class="node" id="n_testproc" data-k="testproc"><rect x="180" y="440" width="160" height="70" rx="12"/><text class="ic" x="194" y="472">☑</text><text class="nm" x="218" y="465">test procedure</text><text class="st" x="218" y="482">waiting</text><text class="lv" x="224" y="501">HLR · LLR</text></g>
+      <g class="node" id="n_testcode" data-k="testcode"><rect x="455" y="440" width="160" height="70" rx="12"/><text class="ic" x="469" y="472">▶</text><text class="nm" x="493" y="465">test code</text><text class="st" x="493" y="482">waiting</text><text class="lv" x="499" y="501">HLR · LLR</text></g>
 
       <g class="node" id="n_checker" data-k="checker"><rect x="925" y="162" width="130" height="54" rx="12"/><text class="ic" x="940" y="194">✔</text><text class="nm" x="964" y="187">checker</text><text class="st" x="964" y="204">waiting</text></g>
       <g class="node" id="n_adequacy" data-k="adequacy"><rect x="925" y="274" width="130" height="54" rx="12"/><text class="ic" x="940" y="306">⚖</text><text class="nm" x="964" y="299">adequacy</text><text class="st" x="964" y="316">waiting</text></g>
@@ -696,19 +700,19 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
   </div>
 </div>
 <div class="vw-pane" hidden id="s2c" data-label="3D agents">
-  <h2 class="rv">Twelve agents, <em>three teams.</em> Spin it, click one.</h2>
+  <h2 class="rv">Twelve agents, <em>three teams</em> and a publish step. Spin it, click one.</h2>
   <p class="lede rv">Drag to turn the scene. Click any block to see what that agent does and how it has done in my own test runs. A plain-code Orchestrator sits above all of them and never writes a requirement. The flat, step-by-step version of the same run is in the Step by step tab, so you have both.</p>
   <div class="iso3 rv">
-    <div class="isoview"><svg id="iso1" viewBox="20 100 860 560" role="img" aria-label="3D view of the development, compliance and publishing teams. Click an agent for details."></svg>
+    <div class="isoview"><svg id="iso1" viewBox="20 100 860 560" role="img" aria-label="3D view of the development, verification, compliance and publishing teams. Click an agent for details."></svg>
       <div class="isobtns"><button class="btn pri" id="iso1Play">&#9654; Play a run</button><button class="btn" id="iso1Reset">Reset</button><button class="btn" id="iso1Mode">Mode: stage, publish at end</button><span class="mono hint">drag to rotate</span></div></div>
     <div class="card isoinfo" id="iso1Info"></div>
   </div>
   <p class="isocap rv" id="iso1Cap"></p>
   <div class="statstrip rv">
-    <div class="card"><b>15 of 17</b><span>cloud runs finished all seven development agents</span></div>
+    <div class="card"><b>15 of 17</b><span>earlier two-team cloud runs finished all seven development agents</span></div>
     <div class="card"><b>12 / 4 min</b><span>median run time, haiku / sonnet</span></div>
     <div class="card"><b>67% to 100%</b><span>planted defects caught, after the survivor-feedback fix</span></div>
-    <div class="card"><b>224</b><span>automated checks, none call a model</span></div>
+    <div class="card"><b>347</b><span>automated checks, none call a model</span></div>
     <div class="card"><b>5</b><span>guards in front of every publish</span></div>
   </div>
   <p class="isofoot rv">These come from my own runs on invented sample briefs with cloud models. It is a small sample, not a benchmark. Three early runs are left out because the command-line tool broke during them. Medians are over finished runs only.</p>
@@ -823,11 +827,11 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
 <!-- FIREWALL -->
 <section id="s4" data-nav="Firewall">
   <div class="tag">05 · The firewall</div>
-  <h2 class="rv">The team that builds it <em>cannot talk to</em> the team that checks it.</h2>
+  <h2 class="rv">The teams that build and test it <em>cannot talk to</em> the team that audits it.</h2>
   <p class="lede rv">In a real project, QA is not supposed to be friends with the person whose work they are auditing. The code enforces that. Try breaking it.</p>
   <div class="fw rv">
-    <div class="card fwside dev"><h3>Development team</h3>
-      <span class="chip">intake</span><span class="chip">planner</span><span class="chip">req</span><span class="chip">design</span><span class="chip">coding + ut</span><span class="chip">test procedure</span><span class="chip">test code</span>
+    <div class="card fwside dev"><h3>Development and Verification teams</h3>
+      <span class="chip">intake</span><span class="chip">planner</span><span class="chip">req</span><span class="chip">design</span><span class="chip">code</span><span class="chip">test procedure</span><span class="chip">test code</span>
       <p class="mut" style="color:var(--mut);font-size:15px;margin-top:6px">Writes to the record. Cannot see compliance findings.</p></div>
     <div class="fwmid"><span>FIREWALL</span></div>
     <div class="card fwside cmp"><h3>Compliance team</h3>
@@ -888,7 +892,7 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
   </div>
 <div class="vw-sub" id="schain">
   <h2 class="rv">One requirement, <em>all the way down.</em></h2>
-  <p class="lede rv">This is real output from a finished sample run, not a mock-up. A pilot asks for a mute button, and seven agents turn that one sentence into requirements, code and a test that proves the 500 millisecond limit. Every arrow is a link stored in the record, so the audit can walk it in both directions.</p>
+  <p class="lede rv">This is real output from a finished sample run, not a mock-up. A pilot asks for a mute button, and the agents of the earlier two-team design turn that one sentence into requirements, code and a test that proves the 500 millisecond limit. Every arrow is a link stored in the record, so the audit can walk it in both directions.</p>
   <ol class="ch rv">
     <li class="ch-t" style="--c:var(--mut)"><div class="ch-n">1</div><div class="ch-card card"><div class="ch-h"><span class="ch-l">Customer request</span><span class="ch-a">written by the intake agent</span></div><div class="ch-ids"><code>cr-5</code></div><p class="ch-q">The system shall silence the gear warning tone when the pilot operates the gear warning mute button.</p></div></li>
     <li class="ch-t" style="--c:var(--cy)"><div class="ch-n">2</div><div class="ch-card card"><div class="ch-h"><span class="ch-l">System requirement</span><span class="ch-a">written by the planner agent</span></div><div class="ch-ids"><code>sr-5</code><code>traces to cr-5</code></div><p class="ch-q">The software shall stop the gear warning tone output within 500 milliseconds of receiving an active gear warning mute discrete from the pilot control panel.</p></div></li>
@@ -904,8 +908,8 @@ static bool warning_tone_mute_gate(bool tone, bool mute_active)
 
     return tone;
 }</code></pre></div></li>
-    <li class="ch-t" style="--c:var(--am)"><div class="ch-n">6</div><div class="ch-card card"><div class="ch-h"><span class="ch-l">Test case and procedure</span><span class="ch-a">written by the test procedure agent</span></div><div class="ch-ids"><code>tc-9</code><code>tp-9</code><code>trace to hlr-5</code></div><p class="ch-q">Verify that with the gear warning tone output asserted and the gear warning mute discrete from the pilot control panel becoming active, the gear warning tone output is expected to de-assert within 500 milliseconds.</p></div></li>
-    <li class="ch-t" style="--c:var(--am)"><div class="ch-n">7</div><div class="ch-card card"><div class="ch-h"><span class="ch-l">Test code</span><span class="ch-a">written by the test code agent</span></div><div class="ch-ids"><code>test_gear_warning_tone_mute_deassert.c</code><code>tagged tc-9</code><code>built and passed</code></div><pre class="ch-code"><code>/* TC: tc-9 */
+    <li class="ch-t" style="--c:var(--am)"><div class="ch-n">6</div><div class="ch-card card"><div class="ch-h"><span class="ch-l">Test case and procedure</span><span class="ch-a">written by the test procedure agent (two-team run)</span></div><div class="ch-ids"><code>tc-9</code><code>tp-9</code><code>trace to hlr-5</code></div><p class="ch-q">Verify that with the gear warning tone output asserted and the gear warning mute discrete from the pilot control panel becoming active, the gear warning tone output is expected to de-assert within 500 milliseconds.</p></div></li>
+    <li class="ch-t" style="--c:var(--am)"><div class="ch-n">7</div><div class="ch-card card"><div class="ch-h"><span class="ch-l">Test code</span><span class="ch-a">written by the test code agent (two-team run)</span></div><div class="ch-ids"><code>test_gear_warning_tone_mute_deassert.c</code><code>tagged tc-9</code><code>built and passed</code></div><pre class="ch-code"><code>/* TC: tc-9 */
 static void test_tc9_mute_deasserts_tone_within_500ms(void)
 {
     ...
@@ -938,7 +942,7 @@ static void test_tc9_mute_deasserts_tone_within_500ms(void)
 <section id="s6" data-nav="Do tests catch bugs">
   <div class="tag">07 · Do the tests actually work?</div>
   <h2 class="rv">A passing test proves nothing until you <em>break the code</em> on purpose.</h2>
-  <p class="lede rv">The verification agent makes small deliberate defects in a copy of the code, then checks whether the tests notice. Any defect the tests miss goes back to the test agent with the exact line. The counts here are illustrative.</p>
+  <p class="lede rv">The test adequacy agent makes small deliberate defects in a copy of the code, then checks whether the tests notice. Any defect the tests miss goes back to the test code agent with the exact line. The counts here are illustrative.</p>
   <div class="mut2 rv">
     <div>
 <pre class="code"><span class="k">int</span> <span class="f">gear_warning</span>(<span class="k">int</span> alt_ft, <span class="k">int</span> gear_down) {
@@ -955,7 +959,7 @@ static void test_tc9_mute_deasserts_tone_within_500ms(void)
       <div class="score"><div class="g"><b id="mCaught">0</b>caught by the tests</div><div class="a"><b id="mSurv">0</b>survived</div><div><b id="mRound">-</b>round</div></div>
       <div class="cycbtns" style="margin-top:16px">
         <button class="btn pri" id="mRun">Run the check</button>
-        <button class="btn" id="mFix" disabled>Send survivors back to test agent</button>
+        <button class="btn" id="mFix" disabled>Send survivors back to test code agent</button>
       </div>
       <p id="mNote" style="margin-top:14px;color:var(--mut);font-size:14px;min-height:42px"></p>
     </div>
@@ -1001,8 +1005,8 @@ static void test_tc9_mute_deasserts_tone_within_500ms(void)
   <div class="outgrid rv">
     <div class="card oc"><b>01</b><h3>Requirements</h3><p>Customer, system, and high-level requirements, one per behavior in the brief.</p></div>
     <div class="card oc"><b>02</b><h3>Design</h3><p>Low-level requirements and short module descriptions, each tied to a requirement.</p></div>
-    <div class="card oc"><b>03</b><h3>Source code</h3><p>C code that builds, with unit tests, committed to git.</p></div>
-    <div class="card oc"><b>04</b><h3>Verification</h3><p>Test cases, test procedures, and results from running them against the real code.</p></div>
+    <div class="card oc"><b>03</b><h3>Source code</h3><p>C code that builds, committed to git.</p></div>
+    <div class="card oc"><b>04</b><h3>Verification</h3><p>Separate HLR and LLR test suites: cases, procedures, and results from running them against the real code.</p></div>
     <div class="card oc"><b>05</b><h3>Traceability matrix</h3><p>Requirement to design to code to test, in one table, rebuilt on every audit.</p></div>
     <div class="card oc"><b>06</b><h3>Audit report</h3><p>The verdict, every finding, and whether the project is ready for a human audit.</p></div>
     <div class="card oc"><b>07</b><h3>Provenance</h3><p>Who approved each item, which model drafted it, and when, so auto-approvals are visible.</p></div>
@@ -1011,8 +1015,8 @@ static void test_tc9_mute_deasserts_tone_within_500ms(void)
   <div class="code2 rv" style="margin-top:22px">package/
   requirements/    <span class="d">customer, system, high-level</span>
   design/          <span class="d">low-level, module notes</span>
-  code/            <span class="d">src, unit tests (build and pass)</span>
-  verification/    <span class="d">test cases, procedures, results</span>
+  code/            <span class="d">source (builds)</span>
+  verification/    <span class="d">HLR and LLR tests: cases, procedures, results</span>
   compliance/      <span class="d">findings, audit report, traceability matrix</span>
   provenance.json  <span class="d">who approved what, which model, when</span>
   documents/       <span class="d">design description, test report (made after a clean audit)</span>
@@ -1032,7 +1036,7 @@ static void test_tc9_mute_deasserts_tone_within_500ms(void)
     <div class="card"><div class="big">40+</div><h3>Defects found and documented</h3><p>UI behavior, data integrity, and access control issues in the platform, several critical enough to go straight to engineering.</p></div>
     <div class="card"><div class="big">43</div><h3>Point documentation review</h3><p>Reviewed the platform's own technical documentation against the same standards it supports, across traceability, source control, and test procedures.</p></div>
     <div class="card"><div class="big">2</div><h3>Standards worked through</h3><p>DO-178C and DO-330 training covering assurance levels, requirements traceability, and tool qualification.</p></div>
-    <div class="card"><div class="big">1</div><h3>Agent framework designed and built</h3><p>The two-team workflow on this page, worked out with the engineering lead and built in Python with a regression suite that runs without calling a model.</p></div>
+    <div class="card"><div class="big">1</div><h3>Agent framework designed and built</h3><p>The team workflow on this page, worked out with the engineering lead and built in Python with a regression suite that runs without calling a model.</p></div>
   </div>
 <div class="vw-sub" id="s9">
   <h2 class="rv">Six things I would tell <em>the next team.</em></h2>
@@ -1067,14 +1071,14 @@ static void test_tc9_mute_deasserts_tone_within_500ms(void)
   <h2 class="rv">What is done, and <em>what is next.</em></h2>
   <div class="road rv">
     <div class="card"><h3 class="rh d">Done</h3><ul>
-      <li>Seven development agents and three compliance agents, run by a plain-code Orchestrator.</li>
+      <li>Three teams: five development agents, two verification agents that test the HLRs and LLRs separately, and three compliance agents, run by a plain-code Orchestrator. The split is built and passes its checks; a full run with it is still to come.</li>
       <li>Human gate at each agent, with feedback that reaches the redraft.</li>
       <li>Firewall between the teams, enforced in code and again by the operating system, so the audit cannot change the record it is checking.</li>
       <li>Audit gate, content fingerprint, stale-record check, and guarded publish with read-back.</li>
       <li>A publishing step that only runs after a clean audit: a document agent renders the design description and test report straight from the audited record (no model, so the documents cannot drift from it), and an importer writes and reads back.</li>
       <li>A test-strength check that can be switched from a warning to a hard stop, so a weak test set blocks the audit.</li>
       <li>When a planted defect slips past the tests, the feedback to the test author now names the exact line, the broken version of it and the function around it, so the next draft can aim at it.</li>
-      <li>Each development agent now sends back its own draft when links are missing or an id repeats, before a person has to look at it.</li>
+      <li>Each development and verification agent now sends back its own draft when links are missing or an id repeats, before a person has to look at it.</li>
       <li>A regression suite that runs without calling a model.</li>
       <li>Local-model safeguards: a readiness check that stops a run at once instead of quietly degrading, smaller jobs per call, per-agent model choice under the same restricted-work rules, a repair step that shows a model its own rejected code, a fixed memory window so long prompts are not silently cut, and a watchdog that only stops a run that has gone quiet.</li>
       <li>A first small slice written to a sandbox project and read back clean.</li>
@@ -1152,9 +1156,9 @@ const AG={
  planner:{n:'Planner',t:'Turns the brief into system requirements, and picks the model route for the run, cloud or local.',r:'Intake record',w:'System requirements and the item definition'},
  req:{n:'REQ agent',t:'Writes high-level requirements, one per behavior in the brief, then checks every customer item is covered.',r:'Planner record',w:'High-level requirements'},
  design:{n:'Design agent',t:'Breaks each high-level requirement into low-level requirements and short module descriptions.',r:'REQ record',w:'Low-level requirements, module notes'},
- coding:{n:'Coding + unit test agent',t:'Writes source for each low-level requirement with unit tests, commits to git, and rejects two modules that define the same global.',r:'Design record',w:'Source code, unit tests, a git commit'},
- testproc:{n:'Test procedure agent',t:'Writes test cases that trace back to each requirement. Runs alongside coding because both only need the design.',r:'Design record',w:'Test cases'},
- testcode:{n:'Test code + unit test agent',t:'Writes runnable test code, builds it against the real source, and runs it. Build errors go back as feedback.',r:'Test cases and source',w:'Test procedures and results'},
+ coding:{n:'Code agent',t:'Writes source for each low-level requirement, commits to git, and rejects two modules that define the same global.',r:'Design record',w:'Source code, a git commit'},
+ testproc:{n:'Test procedure agent',t:'Writes test cases for the high-level requirements and, separately, for the low-level requirements. Runs alongside the code agent.',r:'Design record',w:'Test cases, one set for HLRs and one for LLRs'},
+ testcode:{n:'Test code agent',t:'Writes runnable test code for both suites, builds it against the real source and runs it. A test that never reaches the code for its requirement is rejected.',r:'Test cases and source',w:'Test procedures and tests: an HLR suite and an LLR suite'},
  checker:{n:'Checker agent',t:'Follows every requirement through design and code and flags any link that is missing. Uses plain rules, no model.',r:'The development record, read only',w:'Findings, in its own area'},
  adequacy:{n:'Test adequacy agent',t:'Confirms each requirement has a test, then breaks a copy of the code to see whether the tests notice.',r:'The development record, read only',w:'Findings and mutation results'},
  qa:{n:'QA agent',t:'Audits the whole record, checks who approved each item, and decides whether the project is ready for audit.',r:'The development record, read only',w:'The audit report and traceability matrix'}
@@ -1366,12 +1370,12 @@ async function mrun(survivors){
   for(let i=0;i<24;i++){await sleep(110);if(survivors.includes(i)){cells[i].className='s';s++}else{cells[i].className='c';c++}$('#mCaught').textContent=c;$('#mSurv').textContent=s;
     if(i===12)$('#op').textContent='<=';}
   $('#op').textContent='<';
-  if(s){$('#mNote').textContent=s+' defects survived. Each goes back to the test agent with the exact source line, so it can write a test that fails on it.';$('#mFix').disabled=false}
+  if(s){$('#mNote').textContent=s+' defects survived. Each goes back to the test code agent with the exact source line, so it can write a test that fails on it.';$('#mFix').disabled=false}
   else{$('#mNote').textContent='Every defect was caught. The tests are doing real work, not just passing.';}
   $('#mRun').disabled=false;
 }
 $('#mRun').onclick=()=>{mround=0;mrun(SURV1)};
-$('#mFix').onclick=async()=>{$('#mNote').textContent='Test agent adds boundary tests for the survivors, a person approves, and the check runs again.';await sleep(1400);mrun([])};
+$('#mFix').onclick=async()=>{$('#mNote').textContent='Test code agent adds boundary tests for the survivors, a person approves, and the check runs again.';await sleep(1400);mrun([])};
 
 /* ---------- PUBLISH ---------- */
 $('#pubRun').onclick=async()=>{
@@ -1386,7 +1390,7 @@ const LAYERS=[
  {k:'platform',n:'Platform',c:'#ffd166',t:'The certification platform, the system of record. It is written once, after the audit and a human yes, and then read back to confirm.',inner:'<div class="pg">'+'<i></i>'.repeat(24)+'</div>'},
  {k:'mcp',n:'MCP connector',c:'#ffb454',t:'The standard connector between the agents and the platform. A short list of create and read tools, with no update and no delete.',inner:'<div class="rl"><b></b></div><div class="rl"><b></b></div><div class="rl"><b></b></div>'},
  {k:'record',n:'Shared record',c:'#a78bfa',t:'The one record everyone works from. Development writes it, compliance reads it and keeps its findings in its own area.',inner:'<div class="rw"></div><div class="rw"></div><div class="rw"></div><div class="rw"></div><div class="rw"></div>'},
- {k:'agents',n:'Agent teams',c:'#5ad1ff',t:'Seven development agents and three compliance agents, split by a firewall. A plain-code Orchestrator releases each one in turn.',inner:'<div class="ag"><div class="g1">'+'<i></i>'.repeat(7)+'</div><div class="fw"></div><div class="g2">'+'<i></i>'.repeat(3)+'</div></div>'},
+ {k:'agents',n:'Agent teams',c:'#5ad1ff',t:'Development, verification and compliance teams, with a firewall around compliance. A plain-code Orchestrator releases each one in turn.',inner:'<div class="ag"><div class="g1">'+'<i></i>'.repeat(7)+'</div><div class="fw"></div><div class="g2">'+'<i></i>'.repeat(3)+'</div></div>'},
  {k:'humans',n:'Human gate',c:'#4ade80',t:'A person approves every draft, can ask for changes, and says yes to the publish. Nothing permanent happens without one.',inner:'<div class="hd"><i>✋</i><i>✓</i><i>✋</i></div>'}
 ];
 function buildStack(el,labels,inner){
@@ -1548,11 +1552,12 @@ const S=Scene(svg1,{yaw:-.62,scale:36,cx:450,cy:340,ox:.55,oy:2.0});
 S.pitch=.75;   /* a lower camera, so the layers under the teams read as separate levels */
 const N={ /* world positions: x right, y toward the viewer */
  intake:{x:-6.3,y:-1.6,k:'dev',l:'intake'},planner:{x:-4.7,y:-1.6,k:'dev',l:'planner'},req:{x:-3.1,y:-1.6,k:'dev',l:'req'},design:{x:-1.5,y:-1.6,k:'dev',l:'design'},
- coding:{x:-3.8,y:.5,k:'dev',l:'coding+ut'},testproc:{x:-1.8,y:.5,k:'dev',l:'test proc'},testcode:{x:-1.8,y:2.2,k:'dev',l:'test code'},
+ coding:{x:-1.5,y:-.1,k:'dev',l:'code'},
+ testproc:{x:-4.7,y:2.1,k:'ver',l:'test procedure'},testcode:{x:-2.1,y:2.1,k:'ver',l:'test code'},
  checker:{x:2.6,y:-1.6,k:'cmp',l:'checker'},adequacy:{x:2.6,y:.2,k:'cmp',l:'adequacy'},qa:{x:2.6,y:1.9,k:'cmp',l:'qa'},
  document:{x:2.6,y:4.1,k:'pub',l:'document'},importer:{x:2.6,y:5.4,k:'pub',l:'importer'}};
 const EDGE=[['intake','planner'],['planner','req'],['req','design'],['design','coding'],['design','testproc'],['testproc','testcode'],['coding','testcode']];
-const COL={dev:C.cy,cmp:C.vi,pub:C.am};
+const COL={dev:C.cy,ver:C.gr,cmp:C.vi,pub:C.am};
 const st={};let sel=null,recN=0,platN=0,auditOK=false,running=false,pk=null,direct=false;
 const ZM=-2.4,ZP=-4.6,PX=7.0,PY=-.7;   /* MCP layer and platform layer sit under the teams */
 const TOOLN={intake:'create_customer_req',planner:'create_system_req',req:'create_hlr',design:'create_llr',coding:'create_source_ref',testproc:'create_test_case',testcode:'create_test_procedure'};
@@ -1566,15 +1571,17 @@ S.draw=g=>{
   S.cyl(g,PX,PY,.7,.8,'#4a3510',C.am,ZP,auditOK||platN>0?C.am:null);
   S.poly(g,[[-7.8,-3.3,ZM],[8.9,-3.3,ZM],[8.9,7.2,ZM],[-7.8,7.2,ZM]],C.am,C.am,.07,'6 4',1.3);
   /* platforms */
-  S.slab(g,-7.3,-.4,-2.7,3.1,'#16264a',C.l2);
+  S.slab(g,-7.3,-.4,-2.7,.7,'#16264a',C.l2);
+  S.slab(g,-7.3,-.4,1.1,3.3,'#12332a','#2f7a55');
   S.slab(g,1.6,4.3,-2.7,3.1,'#1d1840','#6d58b8');
   S.slab(g,1.6,4.3,3.4,6.8,'#2b2210','#8a6a2f');
-  S.text(g,-7.1,2.95,.3,'DEVELOPMENT TEAM',C.mut,10,'start',600);
+  S.text(g,-7.1,-4.6,.3,'DEVELOPMENT TEAM',C.mut,10,'start',600);
+  S.text(g,-7.1,3.15,.3,'VERIFICATION TEAM',C.gr,10,'start',600);
   S.text(g,1.7,-4.3,.3,'COMPLIANCE TEAM',C.vi,10,'start',600);
   S.text(g,1.8,6.6,.3,'PUBLISHING · CLEAN AUDIT ONLY',C.am,9,'start',600);
   /* handoff arrows on the platform */
   EDGE.forEach(e=>S.line(g,[N[e[0]].x,N[e[0]].y,.32],[N[e[1]].x,N[e[1]].y,.32],st[e[0]]==='done'?C.gr:'#33497a',st[e[0]]==='done'?2.4:1.6));
-  ['design','testcode'].forEach(k=>S.line(g,[N[k].x,N[k].y,.32],[.5,0,.32],st[k]==='done'?C.cy:'#243658',1.5,'4 4'));
+  ['design','coding','testcode'].forEach(k=>S.line(g,[N[k].x,N[k].y,.32],[.5,0,.32],st[k]==='done'?C.cy:'#243658',1.5,'4 4'));
   ['checker','adequacy','qa'].forEach(k=>S.line(g,[.5,0,.32],[N[k].x,N[k].y,.32],'#6d58b8',1.4,'3 4',.8));
   S.line(g,[N.qa.x,N.qa.y,.32],[N.document.x,N.document.y,.32],auditOK?C.am:'#4a3b1d',1.6,'3 4');
   S.line(g,[N.document.x,N.document.y,.32],[N.importer.x,N.importer.y,.32],auditOK?C.am:'#4a3b1d',1.6,'3 4');
@@ -1587,7 +1594,7 @@ S.draw=g=>{
   Object.keys(N).sort((a,b)=>S.P(N[a].x,N[a].y,0)[2]-S.P(N[b].x,N[b].y,0)[2]).forEach(k=>{
     const n=N[k];S.box(g,n.x,n.y,1.0,1.0,.62,stFill(k),.18,k===sel?'#ffffff':stStroke(k),st[k]==='work'?C.am:null);
     const hit=S.box;void hit});
-  Object.keys(N).forEach(k=>{const n=N[k];S.text(g,n.x,n.y,1.12,n.l,k===sel?'#fff':'#c7d6f5',11,'middle',k===sel?700:500)});
+  Object.keys(N).forEach(k=>{const n=N[k];S.text(g,n.x,n.y,1.12,n.l,k===sel?'#fff':'#c7d6f5',11,'middle',k===sel?700:500);if(n.k==='ver')S.text(g,n.x,n.y,.74,'HLR · LLR',C.gr,8,'middle',600)});
   if(pk){S.dot(g,pk,pk[2]<0?C.am:C.cy,5);if(pk.tool)S.text(g,pk[0],pk[1],pk[2]+.7,pk.tool,C.am,9,'middle',600)}
   /* lower-layer labels drawn last, so the team platforms never cover them */
   S.text(g,PX,2.5,ZP+.2,'PLATFORM · '+platN+' records',C.am,10,'middle',600);
@@ -1604,16 +1611,16 @@ const INFO={
  req:['9 / 12.5','high-level requirements per run (haiku / sonnet)','Median of finished cloud runs on invented briefs.'],
  design:['18 / 24','low-level requirements per run (haiku / sonnet)','Each one traces up to a high-level requirement or the draft is sent back.'],
  coding:['18 / 24','source functions per run, one per low-level requirement','Built with a real C compiler before anyone reviews it.'],
- testproc:['16 / 16','test cases per run (haiku / sonnet)','Every high-level requirement needs at least one.'],
- testcode:['16 of 16','tests built and passed on the real code, best run','Another run passed 14 of 14. Build errors go back to the agent as feedback.'],
+ testproc:['HLR · LLR','two sets of test cases, written separately','New with three teams. Not measured in a full run yet.'],
+ testcode:['HLR · LLR','two test suites, hlr_*.c and llr_*.c','New with three teams. Not measured in a full run yet.'],
  checker:['0 models','plain rules, the same answer every time','It caught 3 real gaps in the first local-model record.'],
  adequacy:['67% to 100%','planted defects caught, same brief','Before and after survivors were sent back with the whole function around them.'],
- qa:['224','automated checks guard the system','None of them call a model, so they cost nothing to run.'],
+ qa:['347','automated checks guard the system','None of them call a model, so they cost nothing to run.'],
  document:['2','documents per project, with no model call','Design description and test report, written straight from the audited record.'],
  importer:['9 of 9','artifacts written to a sandbox project and read back','The one live write so far. Five guards sit in front of it.']};
 const TXT={document:'Renders the design description and the test report from the audited record. It uses no model, so the documents cannot say anything the record does not. It refuses unless the audit is clean and unchanged.',
  importer:'Plans every platform call, waits for a human yes, writes, then reads the records back and compares them with what was sent.'};
-const TEAM={dev:'Development team',cmp:'Compliance team',pub:'Publishing team'};
+const TEAM={dev:'Development team',ver:'Verification team',cmp:'Compliance team',pub:'Publishing team'};
 function pick(k){sel=k;S.render();const n=N[k],a=(typeof AG!=='undefined'&&AG[k]);const i=INFO[k];
   const box=document.getElementById('iso1Info');
   box.innerHTML='<div class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-bottom:8px">'+TEAM[n.k]+'</div>'+
@@ -1632,7 +1639,7 @@ async function viaMCP(k,bulk){   /* agent -> down through MCP -> along it -> dow
 async function play(){
   if(running)return;running=true;reset(true);
   const go=async(k,from)=>{st[k]='work';S.render();if(from){await S.play(480,t=>{pk=[from.x+(N[k].x-from.x)*t,from.y+(N[k].y-from.y)*t,.4]});pk=null}await sleep(reduce?0:260);st[k]='done';recN++;S.render();
-    if(direct&&N[k].k==='dev')await viaMCP(k,false)};   /* direct mode: each approved write goes straight to the platform, then the next agent continues */
+    if(direct&&(N[k].k==='dev'||N[k].k==='ver'))await viaMCP(k,false)};   /* direct mode: each approved write goes straight to the platform, then the next agent continues */
   await go('intake');await go('planner',N.intake);await go('req',N.planner);await go('design',N.req);
   await Promise.all([go('coding',N.design),go('testproc',N.design)]);
   await go('testcode',N.testproc);
@@ -1649,7 +1656,7 @@ function setCap(){capEl.textContent=direct?'Direct mode, as first drawn on the w
   modeBtn.textContent=direct?'Mode: send each write right away':'Mode: stage, publish at end'}
 modeBtn.onclick=()=>{if(running)return;direct=!direct;reset(false);setCap()};setCap();
 S.render();pick('adequacy');sel=null;S.render();
-document.getElementById('iso1Info').innerHTML='<div class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-bottom:8px">Click any block</div><div class="big2">Twelve agents, three teams.</div><p class="mut" style="color:var(--mut);font-size:15px;margin-top:6px">Each block is one agent. Click it to see what it does and how it has performed in my own test runs. Press play to watch a project go through.</p>';
+document.getElementById('iso1Info').innerHTML='<div class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-bottom:8px">Click any block</div><div class="big2">Three teams, plus publishing.</div><p class="mut" style="color:var(--mut);font-size:15px;margin-top:6px">Each block is one agent. Click it to see what it does and how it has performed in my own test runs. Press play to watch a project go through.</p>';
 }
 
 /* ======================================================================

@@ -2,13 +2,13 @@
 
 [![An engineering team made of agents](og.png)](https://yashrao10.github.io/agentic-engineering-workflow/)
 
-An interactive walkthrough of an engineering team made of AI agents. Seven development agents write requirements, design, code and tests. A separate compliance team audits the result without ever talking to them, and a person approves every step.
+An interactive walkthrough of an engineering team made of AI agents. A development team writes requirements, design and code, and a verification team writes separate HLR and LLR tests. A separate compliance team audits the result without ever talking to them, and a person approves every step.
 
 **Live page:** https://yashrao10.github.io/agentic-engineering-workflow/
 
 ## Real results
 
-From one end to end run on a sample brief (Windows, through WSL):
+From one end to end run of the earlier two-team design on a sample brief (Windows, through WSL):
 
 | Result | Value |
 |---|---|
