@@ -518,6 +518,27 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
   </div>
   <div class="pf-plat rv"><span>macOS</span><span>Windows (WSL, Ubuntu)</span><span>publish gate held shut</span></div>
   <p class="pf-note rv">Honest footnote: QA raised 7 warnings, all the same note. The run was started in auto-approve mode, so no person signed off each step along the way. That is what the human gate is for in a real project.</p>
+  <h3 class="rv" style="margin-top:44px">The first three-team run, on real customer requirements</h3>
+  <p class="lede rv">Same design, now with Development, Verification (HLR and LLR suites written separately) and Compliance. It ran on ten requirement rows from a real customer, with a small cloud model. It did not pass, and that is the useful part: the audit caught a problem a person could have missed.</p>
+  <div class="pf-grid rv">
+    <div class="card pf-rcpt" role="group" aria-label="Results card from the first three-team run">
+      <div class="pf-bar"><i></i><i></i><i></i><span>three-team run, audit result</span></div>
+      <div class="pf-body">
+        <div class="pf-row"><b>Verdict</b><span class="pf-big">NOT READY</span></div>
+        <div class="pf-row"><b>Development</b><span><span class="pf-ok">all agents done</span><br>intake, planner, requirements, design, code</span></div>
+        <div class="pf-row"><b>Verification</b><span><span class="pf-ok">both suites written</span><br>test procedure and test code, HLR and LLR separately</span></div>
+        <div class="pf-row"><b>Blocking</b><span>1 problem: a low-level requirement states 28 V, a number its parent and the customer text never give</span></div>
+        <div class="pf-row"><b>Publish</b><span class="pf-wait">nothing written to the platform</span></div>
+      </div>
+    </div>
+    <div class="pf-tiles">
+      <div class="card"><b>35 of 35</b><span>requirements with a full chain: LLR, code, test case, procedure</span></div>
+      <div class="card"><b>20 of 24</b><span>planted defects caught by the generated tests</span></div>
+      <div class="card"><b>1</b><span>invented number, caught by the audit</span></div>
+      <div class="card"><b>293 of 300</b><span>cloud calls used, about 66 minutes</span></div>
+    </div>
+  </div>
+  <p class="pf-note rv">Honest footnote: one rework round was tried on a copy. It made things worse, because redoing a design step made the code and tests built on it stale. Design-level findings need a bigger budget or a question back to the customer. Human gates were auto-approved in this run.</p>
 </section>
 
 <!-- IDEA -->
@@ -712,7 +733,7 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
     <div class="card"><b>15 of 17</b><span>earlier two-team cloud runs finished all seven development agents</span></div>
     <div class="card"><b>12 / 4 min</b><span>median run time, haiku / sonnet</span></div>
     <div class="card"><b>67% to 100%</b><span>planted defects caught, after the survivor-feedback fix</span></div>
-    <div class="card"><b>347</b><span>automated checks, none call a model</span></div>
+    <div class="card"><b>350</b><span>automated checks, none call a model</span></div>
     <div class="card"><b>5</b><span>guards in front of every publish</span></div>
   </div>
   <p class="isofoot rv">These come from my own runs on invented sample briefs with cloud models. It is a small sample, not a benchmark. Three early runs are left out because the command-line tool broke during them. Medians are over finished runs only.</p>

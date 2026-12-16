@@ -18,6 +18,18 @@ From one end to end run of the earlier two-team design on a sample brief (Window
 | Agent time, brief to audit-ready package | 9m 47s |
 | Automated checks (none call a model) | 224 |
 
+And from the first run of the three-team design, on ten real customer requirement rows with a small cloud model:
+
+| Result | Value |
+|---|---|
+| Verdict | NOT READY, one blocker |
+| Requirements with a full chain (LLR, code, test case, procedure) | 35 of 35 |
+| Planted defects caught by the generated tests | 20 of 24 |
+| The blocker | a low-level requirement states a number the customer text never gives |
+| Cloud calls | 293 of 300 |
+
+The audit did its job: it caught the invented number. One rework round was tried and made things worse, so the page reports the first result.
+
 ## What the page shows
 
 1. **Real run.** The results card from that run.
