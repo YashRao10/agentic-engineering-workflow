@@ -494,7 +494,7 @@ footer{max-width:1180px;margin:0 auto;padding:40px 24px 80px;color:var(--dim);fo
 <section id="sproof" data-nav="Real run">
   <div class="tag">Real run</div>
   <h2 class="rv">It already runs <em>end to end.</em> Here is the receipt.</h2>
-  <p class="lede rv">This is the results card the workflow printed at the end of one real run on a Windows machine, from a sample brief. A brief went in, ten agents did their jobs, and the run stopped at the publish gate to wait for a person. None of these numbers are illustrative. This run used the earlier two-team design; the three-team version below has not had a full run yet.</p>
+  <p class="lede rv">This is the results card the workflow printed at the end of one real run on a Windows machine, from a sample brief. A brief went in, ten agents did their jobs, and the run stopped at the publish gate to wait for a person. None of these numbers are illustrative. This run used the earlier two-team design; the three-team version below has had one real run, on ten customer requirement rows with a small cloud model: all 35 requirements got a full chain, and the audit found one real problem, an invented number, so it did not pass.</p>
   <div class="pf-grid rv">
     <div class="card pf-rcpt" role="group" aria-label="Results card from a real run">
       <div class="pf-bar"><i></i><i></i><i></i><span>final_summary.txt</span></div>
@@ -1071,7 +1071,7 @@ static void test_tc9_mute_deasserts_tone_within_500ms(void)
   <h2 class="rv">What is done, and <em>what is next.</em></h2>
   <div class="road rv">
     <div class="card"><h3 class="rh d">Done</h3><ul>
-      <li>Three teams: five development agents, two verification agents that test the HLRs and LLRs separately, and three compliance agents, run by a plain-code Orchestrator. The split is built and passes its checks; a full run with it is still to come.</li>
+      <li>Three teams: five development agents, two verification agents that test the HLRs and LLRs separately, and three compliance agents, run by a plain-code Orchestrator. The split is built and passes its checks; its first real run traced 35 of 35 requirements and the audit caught one invented number, so that run was not audit-ready.</li>
       <li>Human gate at each agent, with feedback that reaches the redraft.</li>
       <li>Firewall between the teams, enforced in code and again by the operating system, so the audit cannot change the record it is checking.</li>
       <li>Audit gate, content fingerprint, stale-record check, and guarded publish with read-back.</li>
